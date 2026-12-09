@@ -2528,6 +2528,232 @@ html.a11y-contrast .tab-progress { background: #FFD600 !important; }
   .services-filter { margin-top: -20px; }
   .sf-btn { font-size: 13px; padding: 9px 14px; }
 }
+
+/* ═══════════════════════════════════════
+   TÍTULO DO TOPO SE DIGITANDO
+   ═══════════════════════════════════════ */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.hero h1 em::after { -webkit-text-fill-color: var(--teal-400); }
+/* Enquanto digita ou apaga, o cursor fica fixo (sem piscar) */
+.hero h1 em.is-typing::after { animation: none; opacity: 1; }
+
+/* ═══════════════════════════════════════
+   PORTAL DE ACESSO — LANÇADOR DE APLICATIVOS
+   ═══════════════════════════════════════ */
+.portal-launcher {
+  position: relative;
+  max-width: 1100px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--navy-900), var(--navy-800));
+  border: 1px solid rgba(13,148,136,0.18);
+  box-shadow: 0 24px 70px rgba(15,23,41,0.22);
+}
+.portal-launcher::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(13,148,136,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,148,136,0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+.launcher-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 10px;
+}
+.launcher-bar .mock-dots { gap: 6px; }
+.launcher-bar .mock-dots i { width: 11px; height: 11px; }
+.launcher-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--slate-400);
+}
+.launcher-title i { color: var(--teal-400); font-size: 16px; }
+#portal .portal-grid {
+  position: relative;
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  padding: 28px;
+}
+#portal .portal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 26px 16px 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 18px;
+}
+#portal .portal-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: var(--c);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+}
+#portal .portal-icon {
+  width: 64px; height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: var(--c);
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 60%);
+  color: var(--white);
+  font-size: 30px;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.25);
+  transition: var(--transition);
+}
+#portal .portal-card:hover .portal-icon { transform: scale(1.08) rotate(-3deg); }
+#portal .portal-title { color: var(--white); font-size: 15px; margin-bottom: 6px; }
+#portal .portal-desc {
+  color: var(--slate-400);
+  font-size: 12.5px;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3em;
+}
+.portal-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--slate-300);
+  opacity: 0.75;
+  transition: var(--transition);
+}
+#portal .portal-card:hover .portal-go { color: var(--white); opacity: 1; gap: 8px; }
+#portal .portal-card:focus-visible { outline: 3px solid var(--amber-400); outline-offset: 2px; }
+@media (max-width: 768px) {
+  #portal .portal-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 16px; }
+  #portal .portal-card { padding: 20px 10px 16px; }
+  #portal .portal-icon { width: 54px; height: 54px; font-size: 26px; border-radius: 15px; }
+  .launcher-title { font-size: 12px; }
+}
+
+/* ═══════════════════════════════════════
+   RODAPÉ COMPLETO
+   ═══════════════════════════════════════ */
+.footer { padding: 64px 24px 0; }
+.footer-top {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+  gap: 40px;
+  padding-bottom: 44px;
+}
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.footer-logo img { height: 44px; width: auto; }
+.footer-logo span {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+.footer-logo small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal-400);
+}
+.footer-brand p { font-size: 14px; color: var(--slate-400); line-height: 1.7; max-width: 300px; }
+.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+.footer-social a {
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--slate-300);
+  font-size: 20px;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-social a:hover { background: var(--teal-500); border-color: var(--teal-500); color: var(--white); transform: translateY(-2px); }
+.footer-col { display: flex; flex-direction: column; gap: 11px; }
+.footer-col h3 {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--teal-400);
+  margin-bottom: 4px;
+}
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 14px;
+  color: var(--slate-400);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.footer-col a i { font-size: 17px; color: var(--teal-400); }
+.footer-col a:hover { color: var(--white); transform: translateX(3px); }
+.footer-col a.footer-cta {
+  margin-top: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--teal-500), var(--teal-600));
+  color: var(--white);
+  font-weight: 600;
+}
+.footer-col a.footer-cta i { color: var(--white); }
+.footer-col a.footer-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(13,148,136,0.35); }
+.footer-social a:focus-visible,
+.footer-col a:focus-visible { outline: 3px solid var(--amber-400); outline-offset: 2px; }
+.footer .footer-inner { border-top: 1px solid rgba(255,255,255,0.06); padding: 22px 0 26px; }
+@media (max-width: 1024px) {
+  .footer-top { grid-template-columns: 1fr 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .footer { padding: 48px 20px 0; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .footer .footer-inner { flex-direction: column; align-items: flex-start; padding-bottom: 96px; }
+  .footer-links { flex-wrap: wrap; gap: 12px 20px; }
+}
+@media (max-width: 480px) {
+  .footer-top { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -2614,7 +2840,7 @@ html.a11y-contrast .tab-progress { background: #FFD600 !important; }
         <i class="ti ti-sparkles"></i>
         Business Intelligence, Software & Consultoria
       </div>
-      <h1>Soluções que unem estratégia e <em>tecnologia</em></h1>
+      <h1>Soluções que unem estratégia e<br> <em class="hero-typed"><span class="sr-only">tecnologia</span><span id="heroTyped" aria-hidden="true">tecnologia</span></em></h1>
       <p class="hero-sub">
         Impulsionamos seus resultados com inteligência de dados, desenvolvimento de software sob medida e consultoria especializada.
       </p>
@@ -2911,47 +3137,62 @@ html.a11y-contrast .tab-progress { background: #FFD600 !important; }
     <h2 class="section-title">Portal de Acesso</h2>
     <p class="section-desc">Acesse diretamente as plataformas e sistemas disponibilizados para nossos clientes.</p>
   </div>
-  <div class="portal-grid">
-    <a class="portal-card reveal" href="https://powerbi.reisconsultoriatec.com"  target="_blank">
-      <div class="portal-icon"><i class="ti ti-chart-bar"></i></div>
-      <div class="portal-title">Power BI</div>
-      <div class="portal-desc">Acesse os dashboards e relatórios gerenciais interativos.</div>
-    </a>
-    <a class="portal-card reveal" href="https://condogest.reisconsultoriatec.com" target="_blank">
-      <div class="portal-icon"><i class="ti ti-building"></i></div>
-      <div class="portal-title">CondoGest</div>
-      <div class="portal-desc">Sistema de gestão condominial completo.</div>
-    </a>
-   <a class="portal-card reveal" href="https://odontoworld.reisconsultoriatec.com" target="_blank">
-      <div class="portal-icon"><i class="ti ti-dental"></i></div>
-      <div class="portal-title">OdontoWorld</div>
-      <div class="portal-desc">Sistema de gestão odontológica completo.</div>
-    </a>
-  <a class="portal-card reveal" href="https://financeiro.reisconsultoriatec.com" target="_blank">
-      <div class="portal-icon"><i class="ti ti-report-money"></i></div>
-      <div class="portal-title">Gestão Financeira</div>
-      <div class="portal-desc">Sistema de gestão financeira.</div>
-    </a>
-    <a class="portal-card reveal" href="https://www.appsheet.com/start/f47fac6b-75d1-4986-bfa0-c8298f946232" target="_blank">
-      <div class="portal-icon"><i class="ti ti-shopping-cart"></i></div>
-      <div class="portal-title">App Vendas</div>
-      <div class="portal-desc">Plataforma de gestão de vendas e pedidos.</div>
-    </a>
-    <a class="portal-card reveal" href="https://edugest.reisconsultoriatec.com" target="_blank">
-      <div class="portal-icon"><i class="ti ti-school"></i></div>
-      <div class="portal-title">EduGest</div>
-      <div class="portal-desc">Sistema de gestão escolar completo.</div>
-    </a>
-    <a class="portal-card reveal" href="https://stockgest.reisconsultoriatec.com" target="_blank">
-      <div class="portal-icon"><i class="ti ti-barcode"></i></div>
-      <div class="portal-title">StockGest</div>
-      <div class="portal-desc">Controle de estoque e vendas com código de barras.</div>
-    </a>
-    <a class="portal-card reveal" href="https://escalagest.reisconsultoriatec.com" target="_blank">
-      <div class="portal-icon"><i class="ti ti-calendar-time"></i></div>
-      <div class="portal-title">EscalaGest</div>
-      <div class="portal-desc">Escala de funcionários na regra 5x2.</div>
-    </a>
+  <!-- Lançador de aplicativos: a cor de cada sistema vem do --c de cada item -->
+  <div class="portal-launcher reveal">
+    <div class="launcher-bar">
+      <span class="mock-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="launcher-title"><i class="ti ti-lock" aria-hidden="true"></i> Escolha o sistema e entre com o seu login</span>
+    </div>
+    <div class="portal-grid">
+      <a class="portal-card reveal" href="https://powerbi.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#0D9488">
+        <div class="portal-icon"><i class="ti ti-chart-bar"></i></div>
+        <div class="portal-title">Power BI</div>
+        <div class="portal-desc">Acesse os dashboards e relatórios gerenciais interativos.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://condogest.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#A855F7">
+        <div class="portal-icon"><i class="ti ti-building"></i></div>
+        <div class="portal-title">CondoGest</div>
+        <div class="portal-desc">Sistema de gestão condominial completo.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://odontoworld.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#38BDF8">
+        <div class="portal-icon"><i class="ti ti-dental"></i></div>
+        <div class="portal-title">OdontoWorld</div>
+        <div class="portal-desc">Sistema de gestão odontológica completo.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://financeiro.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#10B981">
+        <div class="portal-icon"><i class="ti ti-report-money"></i></div>
+        <div class="portal-title">Gestão Financeira</div>
+        <div class="portal-desc">Sistema de gestão financeira.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://www.appsheet.com/start/f47fac6b-75d1-4986-bfa0-c8298f946232" target="_blank" rel="noopener" style="--c:#22C55E">
+        <div class="portal-icon"><i class="ti ti-shopping-cart"></i></div>
+        <div class="portal-title">App Vendas</div>
+        <div class="portal-desc">Plataforma de gestão de vendas e pedidos.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://edugest.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#6366F1">
+        <div class="portal-icon"><i class="ti ti-school"></i></div>
+        <div class="portal-title">EduGest</div>
+        <div class="portal-desc">Sistema de gestão escolar completo.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://stockgest.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#F97316">
+        <div class="portal-icon"><i class="ti ti-barcode"></i></div>
+        <div class="portal-title">StockGest</div>
+        <div class="portal-desc">Controle de estoque e vendas com código de barras.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+      <a class="portal-card reveal" href="https://escalagest.reisconsultoriatec.com" target="_blank" rel="noopener" style="--c:#EC4899">
+        <div class="portal-icon"><i class="ti ti-calendar-time"></i></div>
+        <div class="portal-title">EscalaGest</div>
+        <div class="portal-desc">Escala de funcionários na regra 5x2.</div>
+        <span class="portal-go">Acessar <i class="ti ti-arrow-up-right" aria-hidden="true"></i></span>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -3079,8 +3320,48 @@ html.a11y-contrast .tab-progress { background: #FFD600 !important; }
 
 <!-- ══════ FOOTER ══════ -->
 <footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#inicio" class="footer-logo">
+        <img src="https://i.ibb.co/yF8yCczD/Design-sem-nome.png" alt="Reis Consultoria e Tecnologia" loading="lazy">
+        <span>Reis Consultoria<small>& Tecnologia</small></span>
+      </a>
+      <p>Soluções que unem estratégia e tecnologia para impulsionar seus resultados.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/5511958659084" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i></a>
+        <a href="mailto:reisconsultoriatec@gmail.com" aria-label="E-mail"><i class="ti ti-mail" aria-hidden="true"></i></a>
+        <a href="#portal" aria-label="Portal de Acesso"><i class="ti ti-lock-open" aria-hidden="true"></i></a>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Sistemas">
+      <h3>Sistemas</h3>
+      <a href="https://condogest.reisconsultoriatec.com" data-product="condogest">CondoGest</a>
+      <a href="https://edugest.reisconsultoriatec.com" data-product="edugest">EduGest</a>
+      <a href="https://odontoworld.reisconsultoriatec.com" data-product="odontoworld">OdontoWorld</a>
+      <a href="https://financeiro.reisconsultoriatec.com" data-product="financeiro">Gestão Financeira</a>
+      <a href="https://stockgest.reisconsultoriatec.com" data-product="stockgest">StockGest</a>
+      <a href="https://escalagest.reisconsultoriatec.com" data-product="escalagest">EscalaGest</a>
+      <a href="https://www.appsheet.com/start/f47fac6b-75d1-4986-bfa0-c8298f946232" data-product="appvendas">App Vendas</a>
+    </nav>
+    <nav class="footer-col" aria-label="Serviços">
+      <h3>Serviços</h3>
+      <a href="https://powerbi.reisconsultoriatec.com" data-product="powerbi">Indicadores Gerenciais (Power BI)</a>
+      <a href="https://script.google.com/macros/s/AKfycbzmPnDxuvhJ2bIEY5Qp0g8crHYHacs4t_kZ_ZQIbOZSvtvttyQ9_0qb3Ea9zI9X-i2i/exec" target="_blank" rel="noopener">Planilhas Gerenciais</a>
+      <a href="#contato">Desenvolvimento de Software</a>
+      <a href="#" onclick="openDbaModal(); return false;">Consultoria DBA Oracle</a>
+      <a href="#" onclick="openProcessosModal(); return false;">Mapeamento de Processos</a>
+      <a href="#portal">Portal de Acesso</a>
+    </nav>
+    <div class="footer-col">
+      <h3>Contato</h3>
+      <a href="https://wa.me/5511958659084" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> (11) 95865-9084</a>
+      <a href="mailto:reisconsultoriatec@gmail.com"><i class="ti ti-mail" aria-hidden="true"></i> reisconsultoriatec@gmail.com</a>
+      <a href="https://www.reisconsultoriatec.com"><i class="ti ti-world" aria-hidden="true"></i> reisconsultoriatec.com</a>
+      <a href="#contato" class="footer-cta"><i class="ti ti-message-circle" aria-hidden="true"></i> Fale Conosco</a>
+    </div>
+  </div>
   <div class="footer-inner">
-    <div class="footer-copy">© 2024 - Reis Consultoria e Tecnologia. Todos os direitos reservados.</div>
+    <div class="footer-copy">© <span id="footerYear">2026</span> - Reis Consultoria e Tecnologia. Todos os direitos reservados.</div>
     <div class="footer-links">
       <a href="#" onclick="openPrivacyModal(); return false;">Termo de Privacidade</a>
       <a href="#" onclick="openCookieBanner(); return false;">Preferências de cookies</a>
@@ -4134,6 +4415,64 @@ document.querySelectorAll('[data-product]').forEach(a => {
   }));
 })();
 
+// ── Título do topo: a última palavra se apaga e se digita (tecnologia → dados → resultados) ──
+(function heroTyping() {
+  const el = document.getElementById('heroTyped');
+  if (!el) return;
+  const em = el.closest('em');
+  const PALAVRAS = ['tecnologia', 'dados', 'resultados'];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let w = 0;           // palavra atual
+  let n = PALAVRAS[0].length;
+  let apagando = false;
+
+  function parado() {
+    return reduceMotion.matches || document.hidden ||
+           document.documentElement.classList.contains('a11y-no-motion');
+  }
+  function tick() {
+    if (parado()) {
+      // Animação desligada: mostra a palavra inteira e espera
+      el.textContent = PALAVRAS[w];
+      n = PALAVRAS[w].length;
+      apagando = false;
+      em.classList.remove('is-typing');
+      setTimeout(tick, 1200);
+      return;
+    }
+    const palavra = PALAVRAS[w];
+    if (!apagando && n === palavra.length) {        // palavra completa: segura na tela
+      em.classList.remove('is-typing');
+      apagando = true;
+      setTimeout(tick, 2600);
+      return;
+    }
+    em.classList.add('is-typing');
+    if (apagando) {
+      n--;
+      el.textContent = palavra.slice(0, n);
+      if (n === 0) {                                  // terminou de apagar: passa para a próxima
+        apagando = false;
+        w = (w + 1) % PALAVRAS.length;
+        setTimeout(tick, 350);
+      } else {
+        setTimeout(tick, 45);
+      }
+    } else {
+      n++;
+      el.textContent = PALAVRAS[w].slice(0, n);
+      setTimeout(tick, 95);
+    }
+  }
+  setTimeout(tick, 1200);
+})();
+
+// ── Ano do rodapé sempre atualizado ──
+(function () {
+  const y = document.getElementById('footerYear');
+  if (y) y.textContent = new Date().getFullYear();
+})();
+
 // ── Global: fechar qualquer modal com ESC ──
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
@@ -4155,6 +4494,15 @@ document.addEventListener('keydown', (e) => {
   const STORE_KEY = 'a11yPrefs';
   const FONT_STEPS = [0.9, 1, 1.1, 1.2, 1.3, 1.4];
   const TOGGLES = ['contrast', 'gray', 'links', 'readable', 'no-motion'];
+
+  // Texto para a leitura em voz alta, ignorando partes só visuais (aria-hidden),
+  // como a palavra animada do título (o leitor usa a versão fixa "tecnologia")
+  function textoLegivel(el) {
+    if (!el.querySelector('[aria-hidden="true"]')) return el.innerText;
+    const copia = el.cloneNode(true);
+    copia.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+    return copia.textContent.replace(/\s+/g, ' ').trim();
+  }
 
   // ── Preferências salvas (com proteção caso o navegador bloqueie o armazenamento) ──
   let prefs = { font: 1, rate: 1 };
@@ -4326,7 +4674,7 @@ document.addEventListener('keydown', (e) => {
       const blocks = [];
       selectors.forEach(sel => {
         const el = document.querySelector(sel);
-        if (el && el.innerText.trim()) blocks.push({ text: el.innerText, el });
+        if (el && el.innerText.trim()) blocks.push({ text: textoLegivel(el), el });
       });
       speakBlocks(blocks);
     });
@@ -4362,7 +4710,7 @@ document.addEventListener('keydown', (e) => {
       // Links não abrem enquanto o modo estiver ativo; apenas são lidos
       if (el.closest('a')) { e.preventDefault(); e.stopPropagation(); }
       const selTxt = (window.getSelection() || '').toString().trim();
-      const text = selTxt || el.innerText || el.getAttribute('aria-label') || '';
+      const text = selTxt || textoLegivel(el) || el.getAttribute('aria-label') || '';
       if (text.trim()) speakBlocks([{ text, el: selTxt ? null : el }]);
     }
     function setClickRead(on) {
